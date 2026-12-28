@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>See a fireplace on your wall (demo)</title>
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+  :root { --ink:#23211f; --soft:#625d57; --wall:#e4e0da; --page:#f6f4f1; --line:#d3cdc5; --fire:#b3341b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:20px; display:grid; gap:28px; }
+  model-viewer { width:100%; height:min(62vh,520px); background:var(--wall); border-radius:14px; --progress-bar-color:var(--fire); }
+  h1 { font-size:clamp(1.6rem,5vw,2.2rem); line-height:1.15; margin:0 0 6px; }
+  h2 { font-size:1.05rem; margin:24px 0 6px; }
+  p { margin:0 0 12px; }
+  .soft { color:var(--soft); }
+  button { font-family:inherit; font-size:1.05rem; font-weight:600; line-height:1; border:0; border-radius:999px; padding:17px 26px; min-height:52px; background:var(--fire); color:#fff; cursor:pointer; }
+  button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  #ar-button { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); white-space:nowrap; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; margin:0; border-top:1px solid var(--line); padding-top:14px; }
+  dt { color:var(--soft); } dd { margin:0; }
+  ol { margin:0; padding-left:1.3em; } li { margin-bottom:6px; }
+  #note { min-height:1.5em; font-weight:600; }
+  footer a { color:inherit; }
+  footer { font-size:.88rem; color:var(--soft); border-top:1px solid var(--line); padding-top:14px; }
+  @media (min-width:860px) { main { grid-template-columns:1.5fr 1fr; align-items:start; } footer { grid-column:1/-1; } }
+</style>
+</head>
+<body>
+<main>
+  <model-viewer id="viewer"
+    src="models/wall-fireplace-50.glb"
+    ios-src="models/wall-fireplace-50.usdz"
+    alt="Black wall-hanging fireplace, 50 inches wide, with a row of low orange flames"
+    ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+    camera-controls touch-action="pan-y" camera-orbit="28deg 78deg auto"
+    min-camera-orbit="-85deg 45deg auto" max-camera-orbit="85deg 110deg auto"
+    shadow-intensity="0.8" shadow-softness="0.8" tone-mapping="neutral">
+    <button slot="ar-button" id="ar-button">View in your room</button>
+  </model-viewer>
+
+  <section>
+    <h1>50-inch wall fireplace</h1>
+    <p class="soft">Demo model, shown at true size on your wall</p>
+    <p id="note" role="status"></p>
+    <dl>
+      <dt>Width</dt><dd>50 in (127 cm)</dd>
+      <dt>Height</dt><dd>17 in (43.2 cm)</dd>
+      <dt>Depth</dt><dd>5 1/2 in (14 cm)</dd>
+    </dl>
+    <h2>See it on your wall</h2>
+    <ol>
+      <li>Open this page on your phone and tap <strong>View in your room</strong>.</li>
+      <li>Stand back a few steps and move the phone slowly so it can find the wall. A wall with a picture or some texture is easier to find than a blank one.</li>
+      <li>Drag the fireplace to where you want it. If it lands on the floor first, drag it up onto the wall.</li>
+    </ol>
+  </section>
+
+  <footer>Demo page. This model is not a product for sale. The fire is a photo of a real fireplace by <a href="https://www.pexels.com/photo/fire-on-fireplace-13207063/">Aviz Media on Pexels</a>, cropped, straightened and brightened. The case around it was made for this demo, at a common size for a 50-inch wall fireplace.</footer>
+</main>
+<script type="module">
+  const viewer = document.getElementById('viewer');
+  const note = document.getElementById('note');
+  viewer.addEventListener('load', () => {
+    note.textContent = viewer.canActivateAR ? '' : 'To see it on your wall, open this page on a phone.';
+  });
+  viewer.addEventListener('error', () => { note.textContent = 'The 3D model did not load. Reload the page to try again.'; });
+  viewer.addEventListener('ar-status', (e) => {
+    if (e.detail.status === 'failed') note.textContent = 'The camera view did not start on this phone. Try Safari on iPhone or Chrome on Android.';
+  });
+</script>
+</body>
+</html>
