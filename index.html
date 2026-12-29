@@ -4,71 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>See a fireplace on your wall (demo)</title>
+<meta name="theme-color" content="#0b0b0b">
+<title>See a 50-inch fireplace on your wall (demo)</title>
+<link rel="preload" href="fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="lib/model-viewer.min.js"></script>
 <style>
-  :root { --ink:#23211f; --soft:#625d57; --wall:#e4e0da; --page:#f6f4f1; --line:#d3cdc5; --fire:#b3341b; }
+  @font-face { font-family:"League Spartan"; src:url("fonts/league-spartan-latin-wght-normal.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  @font-face { font-family:"Instrument Sans"; src:url("fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight:400 700; font-display:swap; }
+  :root { --ink:#0b0b0b; --paper:#fff; --orange:#f17322; --grey:#3c3c3b; --plaster:#e8e8e6; --head:"League Spartan",Futura,system-ui,sans-serif; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--page); color:var(--ink); font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:1080px; margin:0 auto; padding:20px; display:grid; gap:28px; }
-  model-viewer { width:100%; height:min(62vh,520px); background:var(--wall); border-radius:14px; --progress-bar-color:var(--fire); }
-  h1 { font-size:clamp(1.6rem,5vw,2.2rem); line-height:1.15; margin:0 0 6px; }
-  h2 { font-size:1.05rem; margin:24px 0 6px; }
-  p { margin:0 0 12px; }
-  .soft { color:var(--soft); }
-  button { font-family:inherit; font-size:1.05rem; font-weight:600; line-height:1; border:0; border-radius:999px; padding:17px 26px; min-height:52px; background:var(--fire); color:#fff; cursor:pointer; }
-  button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-  #ar-button { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); white-space:nowrap; }
-  dl { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; margin:0; border-top:1px solid var(--line); padding-top:14px; }
-  dt { color:var(--soft); } dd { margin:0; }
-  ol { margin:0; padding-left:1.3em; } li { margin-bottom:6px; }
-  #note { min-height:1.5em; font-weight:600; }
-  footer a { color:inherit; }
-  footer { font-size:.88rem; color:var(--soft); border-top:1px solid var(--line); padding-top:14px; }
-  @media (min-width:860px) { main { grid-template-columns:1.5fr 1fr; align-items:start; } footer { grid-column:1/-1; } }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif; }
+  .wrap { width:min(1160px, 100% - 40px); margin-inline:auto; }
+  h1,h2,h3,p,ol,dl,dd { margin:0; }
+  h1,h2,h3 { font-family:var(--head); text-wrap:balance; }
+  h1 { font-size:clamp(2.7rem,6.6vw,5.1rem); font-weight:800; line-height:.9; letter-spacing:-.04em; }
+  h2 { font-size:clamp(1.9rem,3.6vw,2.8rem); font-weight:800; line-height:.98; letter-spacing:-.03em; }
+
+  .hero { background:var(--ink); color:#fff; padding:44px 0 68px; }
+  .hero .wrap { display:grid; gap:30px; }
+  .lead { max-width:34ch; margin-top:20px; font-size:1.125rem; color:#d6d6d4; }
+  .stage { position:relative; min-width:0; margin-right:10px; background:var(--plaster); border-radius:4px; box-shadow:10px 10px 0 var(--orange); }
+  model-viewer { display:block; width:100%; height:clamp(330px,50vh,500px); background:transparent; --progress-bar-color:var(--orange); --poster-color:transparent; }
+  .bar { display:flex; align-items:center; min-height:52px; padding:10px 18px; border-top:2px solid var(--ink); color:var(--ink); font-size:.95rem; }
+  #ar-button { position:absolute; left:16px; right:16px; bottom:16px; min-height:60px; padding:6px 20px 0; background:var(--orange); color:var(--ink); border:2px solid var(--ink); border-radius:3px; box-shadow:4px 4px 0 var(--ink); font:800 1.35rem/1 var(--head); letter-spacing:-.01em; cursor:pointer; }
+  #ar-button:active { transform:translate(4px,4px); box-shadow:none; }
+  :focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
+  #ar-button:focus-visible { outline-color:var(--ink); }
+
+  .phone { display:flex; gap:20px; align-items:center; margin-top:32px; max-width:430px; }
+  .phone[hidden] { display:none; }
+  .qr { flex:none; width:128px; padding:11px; background:#fff; border-radius:3px; }
+  .qr svg { display:block; width:100%; height:auto; }
+  .phone strong { display:block; font:700 1.35rem/1.1 var(--head); letter-spacing:-.01em; margin-bottom:6px; }
+  .phone span { color:#d6d6d4; }
+
+  .size { padding:76px 0; }
+  .size .wrap { display:grid; gap:36px; }
+  .size p { margin-top:16px; max-width:44ch; color:var(--grey); }
+  dl { margin-top:28px; border-top:2px solid var(--ink); }
+  dl div { display:flex; justify-content:space-between; align-items:baseline; padding:12px 0 8px; border-bottom:1px solid #c9c9c6; }
+  dd { font:800 1.7rem/1 var(--head); letter-spacing:-.02em; }
+  dd small { font:400 .95rem "Instrument Sans",sans-serif; letter-spacing:0; color:var(--grey); margin-left:8px; }
+  .wall { width:100%; height:auto; display:block; border:2px solid var(--ink); border-radius:4px; background:var(--plaster); }
+  .wall text { font-family:"Instrument Sans",sans-serif; }
+
+  .how { background:var(--orange); padding:72px 0 80px; border-block:2px solid var(--ink); }
+  .how ol { list-style:none; padding:0; margin-top:36px; display:grid; gap:20px; counter-reset:s; }
+  .how li { counter-increment:s; background:#fff; border:2px solid var(--ink); border-radius:4px; box-shadow:6px 6px 0 var(--ink); padding:22px 22px 24px; margin-right:6px; }
+  .how li::before { content:counter(s); font:800 2.6rem/1 var(--head); display:block; }
+  .how h3 { font-size:1.4rem; font-weight:700; line-height:1.1; letter-spacing:-.01em; margin:6px 0 8px; }
+
+  footer { background:var(--ink); color:#c4c4c1; padding:36px 0 48px; font-size:.92rem; }
+  footer p { max-width:74ch; }
+  footer a { color:#fff; text-underline-offset:3px; }
+
+  @media (min-width:900px) {
+    .hero { padding:72px 0 92px; }
+    .hero .wrap { grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-areas:"a s" "b s"; grid-template-rows:auto 1fr; column-gap:56px; row-gap:0; }
+    .intro { grid-area:a; } .stage { grid-area:s; } .phone { grid-area:b; align-self:start; }
+    .size { padding:108px 0; }
+    .size .wrap { grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:64px; align-items:center; }
+    .how ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <model-viewer id="viewer"
-    src="models/wall-fireplace-50.glb"
-    ios-src="models/wall-fireplace-50.usdz"
-    alt="Black wall-hanging fireplace, 50 inches wide, with a row of low orange flames"
-    ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
-    camera-controls touch-action="pan-y" camera-orbit="28deg 78deg auto"
-    min-camera-orbit="-85deg 45deg auto" max-camera-orbit="85deg 110deg auto"
-    shadow-intensity="0.8" shadow-softness="0.8" tone-mapping="neutral">
-    <button slot="ar-button" id="ar-button">View in your room</button>
-  </model-viewer>
-
-  <section>
-    <h1>50-inch wall fireplace</h1>
-    <p class="soft">Demo model, shown at true size on your wall</p>
-    <p id="note" role="status"></p>
-    <dl>
-      <dt>Width</dt><dd>50 in (127 cm)</dd>
-      <dt>Height</dt><dd>17 in (43.2 cm)</dd>
-      <dt>Depth</dt><dd>5 1/2 in (14 cm)</dd>
-    </dl>
-    <h2>See it on your wall</h2>
-    <ol>
-      <li>Open this page on your phone and tap <strong>View in your room</strong>.</li>
-      <li>Stand back a few steps and move the phone slowly so it can find the wall. A wall with a picture or some texture is easier to find than a blank one.</li>
-      <li>Drag the fireplace to where you want it. If it lands on the floor first, drag it up onto the wall.</li>
-    </ol>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <h1>See it on your wall first.</h1>
+        <p class="lead">A 50-inch wall fireplace at its true size, in your own room, through your phone's camera. There's no app to install.</p>
+      </div>
+      <div class="stage">
+        <model-viewer id="viewer"
+          src="models/wall-fireplace-50.glb"
+          ios-src="models/wall-fireplace-50.usdz"
+          alt="Black wall-hanging fireplace, 50 inches wide, with a row of low orange flames"
+          ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+          camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="28deg 78deg auto"
+          min-camera-orbit="-85deg 45deg auto" max-camera-orbit="85deg 110deg auto"
+          shadow-intensity="0.8" shadow-softness="0.8" tone-mapping="neutral">
+          <button slot="ar-button" id="ar-button">View in your room</button>
+        </model-viewer>
+        <div class="bar"><span id="note" role="status">Loading the 3D model</span></div>
+      </div>
+      <div class="phone" id="phone" hidden>
+        <div class="qr"><svg role="img" aria-label="QR code that opens this page on your phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#0b0b0b" d="M0 0.5h7m1 0h1m1 0h4m2 0h8m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h1m2 0h1m4 0h1m3 0h3m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h3m5 0h3m2 0h2m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h6m3 0h2m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m3 0h2m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m3 0h2m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m2 0h1m2 0h1M0 8.5h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h1m2 0h1m1 0h2M2 9.5h4m6 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1M2 10.5h5m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h4m1 0h2M2 11.5h2m3 0h1m1 0h1m2 0h3m1 0h1m1 0h2m3 0h5m1 0h1m1 0h2M0 12.5h2m2 0h1m1 0h2m2 0h2m6 0h1m3 0h1m1 0h2m2 0h2m1 0h2M1 13.5h2m1 0h2m1 0h2m2 0h2m3 0h1m2 0h1m4 0h1m2 0h1m1 0h3M5 14.5h2m1 0h2m1 0h1m1 0h4m2 0h4m1 0h1m1 0h4M0 15.5h2m2 0h1m4 0h1m4 0h1m1 0h1m3 0h3m1 0h7M0 16.5h1m1 0h2m1 0h4m1 0h6m2 0h1m2 0h6m1 0h3M0 17.5h3m2 0h1m1 0h2m2 0h5m1 0h2m3 0h3m1 0h1m1 0h2m1 0h2M0 18.5h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h3m3 0h1m3 0h1m1 0h2m1 0h1M1 19.5h1m6 0h1m2 0h3m1 0h2m5 0h5m1 0h1M0 20.5h1m5 0h1m2 0h2m1 0h2m4 0h2m1 0h1m7 0h3M0 21.5h5m5 0h1m4 0h1m2 0h6m1 0h2m2 0h1m2 0h1M5 22.5h4m2 0h3m2 0h3m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3M1 23.5h1m1 0h2m2 0h2m7 0h1m2 0h2m3 0h2m1 0h2m2 0h2M0 24.5h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h7m2 0h1M8 25.5h5m2 0h3m1 0h1m3 0h2m3 0h2M0 26.5h7m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h2m3 0h4M0 28.5h1m1 0h3m1 0h1m2 0h3m1 0h3m1 0h1m2 0h2m1 0h6m1 0h3M0 29.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m2 0h2m6 0h1m1 0h1m1 0h4m1 0h1M0 31.5h1m5 0h1m2 0h3m1 0h1m1 0h4m3 0h3m1 0h3m3 0h1M0 32.5h7m1 0h3m1 0h2m1 0h3m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1"/></svg></div>
+        <p><strong>Open it on your phone</strong><span>Point your phone or tablet camera at the code, then tap View in your room.</span></p>
+      </div>
+    </div>
   </section>
 
-  <footer>Demo page. This model is not a product for sale. The fire is a photo of a real fireplace by <a href="https://www.pexels.com/photo/fire-on-fireplace-13207063/">Aviz Media on Pexels</a>, cropped, straightened and brightened. The case around it was made for this demo, at a common size for a 50-inch wall fireplace.</footer>
+  <section class="size">
+    <div class="wrap">
+      <div>
+        <h2>How big is 50 inches?</h2>
+        <p>It's about 7 inches narrower than a 65-inch TV. The drawing shows both on a wall 12 feet wide and 8 feet high.</p>
+        <dl>
+          <div><dt>Width</dt><dd>50 in<small>127 cm</small></dd></div>
+          <div><dt>Height</dt><dd>17 in<small>43.2 cm</small></dd></div>
+          <div><dt>Depth</dt><dd>5½ in<small>14 cm</small></dd></div>
+        </dl>
+      </div>
+      <!-- one unit is one inch -->
+      <svg class="wall" viewBox="0 0 144 96" role="img" aria-label="Scale drawing of a 12 by 8 foot wall with a 65-inch TV above the 50-inch fireplace">
+        <rect x="43.65" y="16" width="56.7" height="31.9" rx=".6" fill="none" stroke="#3c3c3b" stroke-width=".5" stroke-dasharray="1.6 1.2"/>
+        <text x="72" y="33.4" font-size="4" text-anchor="middle" fill="#3c3c3b">65-inch TV</text>
+        <rect x="47" y="60" width="50" height="17" fill="#0b0b0b"/>
+        <rect x="49.5" y="63" width="45" height="11" fill="#2a0f06"/>
+        <path d="M49.5 74 V71.6 L51 69 L52.4 72 L54.4 67.6 L56.2 71.8 L58 69.6 L59.6 72 L62 66.8 L64 71.6 L66 69.4 L67.6 72 L70 67.2 L72 71.4 L74.2 68.4 L76 72 L78 69.8 L80 71.8 L82.4 66.9 L84.4 71.6 L86.4 69.2 L88 72 L90.2 67.8 L92 71.8 L93.4 70 L94.5 72 V74 Z" fill="#f17322"/>
+        <g stroke="#0b0b0b" stroke-width=".45"><path d="M47 82.5 H97 M47 80.7 V84.3 M97 80.7 V84.3 M102 60 V77 M100.2 60 H103.8 M100.2 77 H103.8"/></g>
+        <text x="72" y="88.6" font-size="4.4" font-weight="700" text-anchor="middle" fill="#0b0b0b">50 in</text>
+        <text x="105.5" y="70" font-size="4.4" font-weight="700" fill="#0b0b0b">17 in</text>
+        <rect x="0" y="93.6" width="144" height="2.4" fill="#0b0b0b"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Getting it onto the wall</h2>
+      <ol>
+        <li><h3>Stand back</h3><p>Tap View in your room, then take a few steps away from the wall. Good light helps.</p></li>
+        <li><h3>Sweep slowly</h3><p>Start where the wall meets the floor and move side to side. A frame or a light switch in view helps, because blank walls are the hardest to find.</p></li>
+        <li><h3>Let it settle</h3><p>The fireplace looks see-through while your phone is still searching. Once it turns solid, drag it where you want it.</p></li>
+      </ol>
+    </div>
+  </section>
 </main>
+<footer><div class="wrap"><p>This is a demo, and the model isn't a product for sale. The fire is a photo of a real fireplace by <a href="https://www.pexels.com/photo/fire-on-fireplace-13207063/">Aviz Media on Pexels</a>, cropped, straightened and brightened. The case around it was made for this demo, at a common size for a 50-inch wall fireplace.</p></div></footer>
 <script type="module">
   const viewer = document.getElementById('viewer');
   const note = document.getElementById('note');
+  const phone = document.getElementById('phone');
   viewer.addEventListener('load', () => {
-    note.textContent = viewer.canActivateAR ? '' : 'To see it on your wall, open this page on a phone.';
+    note.textContent = 'Drag to turn it. Pinch or scroll to zoom.';
+    phone.hidden = viewer.canActivateAR;
   });
   viewer.addEventListener('error', () => { note.textContent = 'The 3D model did not load. Reload the page to try again.'; });
   viewer.addEventListener('ar-status', (e) => {
-    if (e.detail.status === 'failed') note.textContent = 'The camera view did not start on this phone. Try Safari on iPhone or Chrome on Android.';
+    if (e.detail.status === 'failed') note.textContent = 'The camera view did not start. Try Safari on iPhone or iPad, or Chrome on Android.';
   });
 </script>
 </body>
