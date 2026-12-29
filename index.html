@@ -11,24 +11,24 @@
 <style>
   @font-face { font-family:"League Spartan"; src:url("fonts/league-spartan-latin-wght-normal.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
   @font-face { font-family:"Instrument Sans"; src:url("fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight:400 700; font-display:swap; }
-  :root { --ink:#0b0b0b; --paper:#fff; --orange:#f17322; --grey:#3c3c3b; --plaster:#e8e8e6; --head:"League Spartan",Futura,system-ui,sans-serif; }
+  :root { --ink:#0b0b0b; --orange:#f17322; --plaster:#e8e8e6; --head:"League Spartan",Futura,system-ui,sans-serif; }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif; }
+  body { margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; background:var(--ink); color:var(--ink); font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif; }
   .wrap { width:min(1160px, 100% - 40px); margin-inline:auto; }
-  h1,h2,h3,p,ol,dl,dd { margin:0; }
-  h1,h2,h3 { font-family:var(--head); text-wrap:balance; }
+  h1,p { margin:0; }
+  h1 { font-family:var(--head); text-wrap:balance; }
   h1 { font-size:clamp(2.7rem,6.6vw,5.1rem); font-weight:800; line-height:.9; letter-spacing:-.04em; }
-  h2 { font-size:clamp(1.9rem,3.6vw,2.8rem); font-weight:800; line-height:.98; letter-spacing:-.03em; }
 
+  main { flex:1; }
   .hero { background:var(--ink); color:#fff; padding:44px 0 68px; }
   .hero .wrap { display:grid; gap:30px; }
   .lead { max-width:34ch; margin-top:20px; font-size:1.125rem; color:#d6d6d4; }
   .stage { position:relative; min-width:0; margin-right:10px; background:var(--plaster); border-radius:4px; box-shadow:10px 10px 0 var(--orange); }
   model-viewer { display:block; width:100%; height:clamp(330px,50vh,500px); background:transparent; --progress-bar-color:var(--orange); --poster-color:transparent; }
   .bar { display:flex; align-items:center; min-height:52px; padding:10px 18px; border-top:2px solid var(--ink); color:var(--ink); font-size:.95rem; }
-  #ar-button { position:absolute; left:16px; right:16px; bottom:16px; min-height:60px; padding:6px 20px 0; background:var(--orange); color:var(--ink); border:2px solid var(--ink); border-radius:3px; box-shadow:4px 4px 0 var(--ink); font:800 1.35rem/1 var(--head); letter-spacing:-.01em; cursor:pointer; }
-  #ar-button:active { transform:translate(4px,4px); box-shadow:none; }
+  #ar-button { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); min-height:56px; padding:3px 32px 0; white-space:nowrap; background:var(--orange); color:var(--ink); border:0; border-radius:999px; font:700 1.25rem/1 var(--head); letter-spacing:-.01em; cursor:pointer; }
+  #ar-button:active { background:#d9611a; }
   :focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
   #ar-button:focus-visible { outline-color:var(--ink); }
 
@@ -39,23 +39,7 @@
   .phone strong { display:block; font:700 1.35rem/1.1 var(--head); letter-spacing:-.01em; margin-bottom:6px; }
   .phone span { color:#d6d6d4; }
 
-  .size { padding:76px 0; }
-  .size .wrap { display:grid; gap:36px; }
-  .size p { margin-top:16px; max-width:44ch; color:var(--grey); }
-  dl { margin-top:28px; border-top:2px solid var(--ink); }
-  dl div { display:flex; justify-content:space-between; align-items:baseline; padding:12px 0 8px; border-bottom:1px solid #c9c9c6; }
-  dd { font:800 1.7rem/1 var(--head); letter-spacing:-.02em; }
-  dd small { font:400 .95rem "Instrument Sans",sans-serif; letter-spacing:0; color:var(--grey); margin-left:8px; }
-  .wall { width:100%; height:auto; display:block; border:2px solid var(--ink); border-radius:4px; background:var(--plaster); }
-  .wall text { font-family:"Instrument Sans",sans-serif; }
-
-  .how { background:var(--orange); padding:72px 0 80px; border-block:2px solid var(--ink); }
-  .how ol { list-style:none; padding:0; margin-top:36px; display:grid; gap:20px; counter-reset:s; }
-  .how li { counter-increment:s; background:#fff; border:2px solid var(--ink); border-radius:4px; box-shadow:6px 6px 0 var(--ink); padding:22px 22px 24px; margin-right:6px; }
-  .how li::before { content:counter(s); font:800 2.6rem/1 var(--head); display:block; }
-  .how h3 { font-size:1.4rem; font-weight:700; line-height:1.1; letter-spacing:-.01em; margin:6px 0 8px; }
-
-  footer { background:var(--ink); color:#c4c4c1; padding:36px 0 48px; font-size:.92rem; }
+  footer { color:#a9a9a6; padding:0 0 32px; font-size:.85rem; }
   footer p { max-width:74ch; }
   footer a { color:#fff; text-underline-offset:3px; }
 
@@ -63,9 +47,6 @@
     .hero { padding:72px 0 92px; }
     .hero .wrap { grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-areas:"a s" "b s"; grid-template-rows:auto 1fr; column-gap:56px; row-gap:0; }
     .intro { grid-area:a; } .stage { grid-area:s; } .phone { grid-area:b; align-self:start; }
-    .size { padding:108px 0; }
-    .size .wrap { grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:64px; align-items:center; }
-    .how ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
   }
 </style>
 </head>
@@ -97,42 +78,6 @@
     </div>
   </section>
 
-  <section class="size">
-    <div class="wrap">
-      <div>
-        <h2>How big is 50 inches?</h2>
-        <p>It's about 7 inches narrower than a 65-inch TV. The drawing shows both on a wall 12 feet wide and 8 feet high.</p>
-        <dl>
-          <div><dt>Width</dt><dd>50 in<small>127 cm</small></dd></div>
-          <div><dt>Height</dt><dd>17 in<small>43.2 cm</small></dd></div>
-          <div><dt>Depth</dt><dd>5½ in<small>14 cm</small></dd></div>
-        </dl>
-      </div>
-      <!-- one unit is one inch -->
-      <svg class="wall" viewBox="0 0 144 96" role="img" aria-label="Scale drawing of a 12 by 8 foot wall with a 65-inch TV above the 50-inch fireplace">
-        <rect x="43.65" y="16" width="56.7" height="31.9" rx=".6" fill="none" stroke="#3c3c3b" stroke-width=".5" stroke-dasharray="1.6 1.2"/>
-        <text x="72" y="33.4" font-size="4" text-anchor="middle" fill="#3c3c3b">65-inch TV</text>
-        <rect x="47" y="60" width="50" height="17" fill="#0b0b0b"/>
-        <rect x="49.5" y="63" width="45" height="11" fill="#2a0f06"/>
-        <path d="M49.5 74 V71.6 L51 69 L52.4 72 L54.4 67.6 L56.2 71.8 L58 69.6 L59.6 72 L62 66.8 L64 71.6 L66 69.4 L67.6 72 L70 67.2 L72 71.4 L74.2 68.4 L76 72 L78 69.8 L80 71.8 L82.4 66.9 L84.4 71.6 L86.4 69.2 L88 72 L90.2 67.8 L92 71.8 L93.4 70 L94.5 72 V74 Z" fill="#f17322"/>
-        <g stroke="#0b0b0b" stroke-width=".45"><path d="M47 82.5 H97 M47 80.7 V84.3 M97 80.7 V84.3 M102 60 V77 M100.2 60 H103.8 M100.2 77 H103.8"/></g>
-        <text x="72" y="88.6" font-size="4.4" font-weight="700" text-anchor="middle" fill="#0b0b0b">50 in</text>
-        <text x="105.5" y="70" font-size="4.4" font-weight="700" fill="#0b0b0b">17 in</text>
-        <rect x="0" y="93.6" width="144" height="2.4" fill="#0b0b0b"/>
-      </svg>
-    </div>
-  </section>
-
-  <section class="how">
-    <div class="wrap">
-      <h2>Getting it onto the wall</h2>
-      <ol>
-        <li><h3>Stand back</h3><p>Tap View in your room, then take a few steps away from the wall. Good light helps.</p></li>
-        <li><h3>Sweep slowly</h3><p>Start where the wall meets the floor and move side to side. A frame or a light switch in view helps, because blank walls are the hardest to find.</p></li>
-        <li><h3>Let it settle</h3><p>The fireplace looks see-through while your phone is still searching. Once it turns solid, drag it where you want it.</p></li>
-      </ol>
-    </div>
-  </section>
 </main>
 <footer><div class="wrap"><p>This is a demo, and the model isn't a product for sale. The fire is a photo of a real fireplace by <a href="https://www.pexels.com/photo/fire-on-fireplace-13207063/">Aviz Media on Pexels</a>, cropped, straightened and brightened. The case around it was made for this demo, at a common size for a 50-inch wall fireplace.</p></div></footer>
 <script type="module">
@@ -140,7 +85,7 @@
   const note = document.getElementById('note');
   const phone = document.getElementById('phone');
   viewer.addEventListener('load', () => {
-    note.textContent = 'Drag to turn it. Pinch or scroll to zoom.';
+    note.textContent = viewer.canActivateAR ? 'Stand back a few steps and sweep slowly across the wall.' : 'Drag to turn it. Scroll to zoom.';
     phone.hidden = viewer.canActivateAR;
   });
   viewer.addEventListener('error', () => { note.textContent = 'The 3D model did not load. Reload the page to try again.'; });
